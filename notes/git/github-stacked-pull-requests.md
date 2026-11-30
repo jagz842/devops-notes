@@ -11,10 +11,10 @@ A GitHub stacked pull request (PR) is an ordered chain of dependent PRs in one r
 For example, this illustrative stack has `main` as its trunk:
 
 ```text
-main <- #586 database schema <- #587 data model <- #596 API <- #603 UI
+main <- PR1 database schema <- PR2 data model <- PR3 API <- PR4 UI
 ```
 
-The upper PRs depend on code that has not yet landed on `main`. For instance, the API in `#596` may require a model added by `#587`; branching the API directly from `main` would make its code incomplete or its tests fail.
+The upper PRs depend on code that has not yet landed on `main`. For instance, the API in `PR3` may require a model added by `PR2`; branching the API directly from `main` would make its code incomplete or its tests fail.
 
 GitHub recognizes the relationship when each PR targets the branch below it and the PRs are linked as a stack. Reviewers then see the incremental diff for each layer rather than all prior changes again. This keeps review scope small while work can continue above an unmerged foundation.
 
@@ -59,9 +59,9 @@ With a managed stack, GitHub merges only bottom-up. A merge can include one PR o
 
 | Action in the example | Result |
 | --- | --- |
-| Merge `#586` only | The schema lands; GitHub rebases/retargets the remaining stack as needed. |
-| Merge through `#596` | `#586`, `#587`, and `#596` land in order; `#603` becomes the next remaining layer on the updated trunk. |
-| Merge `#603` | All unmerged PRs below it must be approved, passing, and linear; the remaining full stack lands atomically. |
+| Merge `PR1` only | The schema lands; GitHub rebases/retargets the remaining stack as needed. |
+| Merge through `PR3` | `PR1`, `PR2`, and `PR3` land in order; `PR4` becomes the next remaining layer on the updated trunk. |
+| Merge `PR4` | All unmerged PRs below it must be approved, passing, and linear; the remaining full stack lands atomically. |
 
 This makes it possible to ship approved lower layers without waiting for a blocked UI layer. GitHub can also show **Rebase stack** when a lower change or a trunk update makes the chain non-linear.
 
@@ -79,7 +79,7 @@ If an expected control is missing, first check whether GitHub already retargeted
 
 Review from the bottom layer upward: `1/4 → 2/4 → 3/4 → 4/4`.
 
-1. Review the foundation first. A change requested in `#586` can invalidate assumptions in every PR above it.
+1. Review the foundation first. A change requested in `PR1` can invalidate assumptions in every PR above it.
 2. Review each incremental diff against its direct parent. This reveals the layer's isolated purpose and avoids repeatedly reviewing lower-layer code.
 3. If the bottom layer needs a major architectural rewrite, pause review of upper layers until it has been updated and the stack rebased. For minor feedback, it is usually practical to complete one review pass across the stack.
 4. When responding to feedback on a lower layer, make the fix on the branch that owns it, then rebase the branches above it so they inherit the update.
