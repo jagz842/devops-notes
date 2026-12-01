@@ -33,3 +33,8 @@ Workflows, runners, environments, caching, and pull requests.
 - [Existing repository workflow](../../.github/workflows/use-keyvault-secret.yml)
 
 `workflows/` contains learning examples. GitHub runs workflows from the root `.github/workflows/` directory.
+
+## New notes
+
+<!-- new-notes -->
+- [Pin GitHub Actions to commit SHAs](pin-github-actions-to-commit-shas.md)
